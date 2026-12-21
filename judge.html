@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Judge guide · Plotline</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6fb;font:1rem/1.55 system-ui,sans-serif;color:#263e60}
+main,header{width:min(90%,820px);margin:auto}
+header,header strong,a.play{display:flex;align-items:center;gap:.55rem}
+header{justify-content:space-between;padding:1rem 0}
+header strong{font-size:1.35rem;letter-spacing:-.04em;color:#112749}
+a{color:#174abf;text-underline-offset:4px;font-weight:650;display:inline-block;padding-block:2px}
+header a{padding-block:12px}
+a:focus-visible{outline:3px solid #b34100;outline-offset:3px}
+h1,h2{line-height:1.1;letter-spacing:-.04em;margin:0}
+h1{font-size:clamp(1.95rem,5vw,3rem);max-width:22ch}
+h2{color:#112749;font-size:1.5rem;margin-bottom:1rem}
+section{padding:clamp(1.1rem,4vw,2rem);background:white;border-radius:20px;border:1px solid #cfdaec;margin-bottom:1rem}
+.lead{color:white;background:#12294e}
+.lead small{display:block;color:#ffd089;letter-spacing:.14em;font-weight:bold;margin-bottom:1rem}
+.play{background:#ffce89;color:#0c2349;text-decoration:none;border-radius:12px;width:fit-content;padding:.8rem 1.15rem}
+ol{padding-left:1.3rem;margin:0}
+li{padding-left:.35rem}
+li+li{margin-top:1rem}
+li::marker,b,dt{font-weight:700;color:#112749}
+dl{display:grid;grid-template-columns:31% 1fr;gap:.9rem;margin:0}
+dd{margin:0}
+code{color:#133f99;background:#edf3ff;padding:.15rem .25rem}
+p:last-child{margin-bottom:0}
+@media(max-width:620px){dl{display:block}dt{margin-top:1rem}}
+</style>
+</head>
+<body>
+<header><strong><img alt="" src="./mark.svg" width="32" height="32">Plotline</strong><a href="./">Back to demo</a></header>
+<main>
+<section class="lead">
+<small>JUDGE GUIDE · COSMOHACKS</small>
+<h1>“See that dip?” What if you can only hear the lecture?</h1>
+<p>For a blind student, the recording can leave out the very evidence the instructor points to. Plotline speaks the values and turns a graph into a melody the student can investigate.</p>
+<a class="play" href="./">Try the demo →</a>
+</section>
+<section>
+<h2>Make a measurement in one minute</h2>
+<ol>
+<li><b>Listen twice.</b> On the sample, press <b>Lecture only</b>, then <b>Play with Plotline</b>. The same sentence gains a spoken reading and a falling, rising pitch. The synthetic graph reaches 98% at hour 6. To reset, use Library → Open fresh sample.</li>
+<li><b>Switch to real data.</b> Choose <b>Try NASA data</b> → <b>Hear graph</b>. Listen for four drops in 433 brightness readings of the star TrES-2 from NASA’s Kepler mission.</li>
+<li><b>Time the dips.</b> At the default 99% threshold choose <b>Next dip → Pin reading → Next dip</b>. Subtract 52.9656 from 112.7971 hours. The measured interval of <b>59.8315 hours</b> suggests a possible orbital period. Gaps in sampling can shift the minima.</li>
+<li><b>Take it offline.</b> Choose <b>Download lesson</b>. Disconnect and open the HTML in a full browser. Repeat the measurement or explore individual readings with arrow keys.</li>
+</ol>
+</section>
+<section>
+<h2>Where to check each criterion</h2>
+<dl>
+<dt>Creativity</dt><dd>Follow the same curve from a sound in the lecture to a point a student can pin and compare.</dd>
+<dt>Functionality</dt><dd>Use New lecture → Try sample files. Review the proposed graph timings, edit a cue and export the interactive study sheet.</dd>
+<dt>Technical implementation</dt><dd>Inspect how the editor fits speech and pitch into digital silence, inserting extra time where needed. The tests check audio samples and cue placement.</dd>
+<dt>Impact and theme fit</dt><dd>A blind learner can independently measure an interval in space telescope data. A <a href="https://royalsociety.org/about-us/who-we-are/diversity-inclusion/case-studies/scientists-with-disabilities/wanda-diaz-merced/">blind astronomer’s account</a> of missing board work and exploring data through sound inspired this task.</dd>
+<dt>Presentation</dt><dd>Tab to the audio comparison, listen to both clips and verify the result against the data table.</dd>
+</dl>
+<p><a href="https://www.cosmohacks.com/judging.html">Official judging criteria</a></p>
+</section>
+<section>
+<h2>Evidence and limits</h2>
+<p>Three controlled ten-second clips had five, one and zero seconds of silence. Adding a three-second cue to each by pausing adds nine seconds total. Plotline added <b>5.28 seconds</b>. With room noise there may be no time savings. Review placements for interrupted words.</p>
+<p>NASA Kepler observations come from <a href="https://archive.stsci.edu/missions-and-data/kepler">STScI MAST</a>. See <a href="https://archive.stsci.edu/missions/kepler/lightcurves/0114/011446443/kplr011446443-2009131105131_llc.fits">the original FITS file</a> and <code>research/README.md</code> in the source for filtering and normalization.</p>
+<p>Photo traces are estimates. Use CSV for calibrated values. Classroom outcomes and usability with blind students remain untested.</p>
+<p><b>AI disclosure.</b> OpenAI Codex contributed substantially to the concept, research, design, code, data processing, testing and documentation. Piper generated the bundled voices.</p>
+<p><b>Reproduce locally.</b> <a href="https://github.com/vinhbin/plotline">Source, documentation and tests</a>. In the source folder run <code>npm ci</code>, <code>npm test</code>, <code>npm run build</code> and <code>npm start</code>. With Python Playwright and Chromium installed, run <code>python qa-listen.py</code> in another terminal to verify the comparison and offline interval.</p>
+</section>
+<a class="play" href="./">Return to Plotline →</a>
+</main>
+</body>
+</html>
