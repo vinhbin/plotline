@@ -32,6 +32,16 @@ with TemporaryDirectory(dir='qa-output') as directory:
             page.on('response',lambda r:bad.append((r.status,r.url)) if r.status>=400 else None)
             page.on('pageerror',lambda e:bad.append(str(e)))
             page.goto(prefix,wait_until='networkidle')
+            page.get_by_role('link',name='Judge guide').click()
+            assert page.url==prefix+'judge.html'
+            for width in (320,390,1280):
+                page.set_viewport_size({'width':width,'height':844})
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                page.screenshot(path=f'qa-output/guide-{width}.png')
+            page.set_viewport_size({'width':390,'height':844})
+            page.get_by_role('link',name='Back to demo').click()
+            page.locator('#compare').wait_for()
+            assert page.url==prefix
             def click(text):
                 page.get_by_role('button',name=text,exact=True).click()
             click('Play lecture')

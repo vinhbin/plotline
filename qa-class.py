@@ -95,7 +95,7 @@ with TemporaryDirectory(dir=out) as directory:
             assert button('Delete permanently').is_disabled()
             p.get_by_label('Type the lecture name to delete').fill('Physics lab')
             click('Delete permanently')
-            expect(p.locator('h1')).to_have_text('Finding exoplanets')
+            expect(p.locator('h1')).to_have_text('Hear the missing graph')
             click('Library')
             p.get_by_label('Import backup').set_input_files(archive)
             saved()

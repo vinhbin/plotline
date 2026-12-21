@@ -1,6 +1,8 @@
 # Plotline
 
-[Open Plotline](https://vinhbin.github.io/plotline/) ? [Try the offline NASA lesson](https://vinhbin.github.io/plotline/orbit.html)
+[Judge guide and evidence](https://vinhbin.github.io/plotline/judge.html)
+
+[Open Plotline](https://vinhbin.github.io/plotline/) | [Try the offline NASA lesson](https://vinhbin.github.io/plotline/orbit.html)
 
 **“See that dip?”** The instructor points to a graph. A blind student listening to the recording needs the missing numbers and the shape of the line.
 

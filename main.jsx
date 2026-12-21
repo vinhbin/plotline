@@ -244,6 +244,7 @@ function Workspace({lesson,load,restore,status,issue,saving}) {
   const t=seconds*RATE
   const progress=preview??(!original&&active&&t>=active.end-active.tone.length&&t<active.end?1-(active.end-t)/active.tone.length:null)
   const saved=mix.plan.reduce((n,p)=>n+p.audio.length-p.extra,0)/RATE
+  const intro=lesson.sample&&!lesson.id
   const kickoff=lesson.sample&&index===0&&cue?.file==='transit'&&cue?.at===clips[0].at&&cue?.text===clips[0].text&&!cue?.recorded&&!cue?.numbers&&!!cue?.voice
   const cameraApply=({csv,title,text})=>{
     if(lesson.cues.length>=20){setError('This lecture already has 20 graphs. Remove one before adding a slide.');return}
@@ -267,11 +268,12 @@ function Workspace({lesson,load,restore,status,issue,saving}) {
       <div className="studio-tools-top">{tools}</div>
     </div></header>
     <main>
-      <div className="title">
+      <div className={intro?"title intro":"title"}>
         <div className="subject">
           <div className="metadata"><div className="eyebrow"><MonitorPlay/>{lesson.sample?'SAMPLE LECTURE':'LECTURE STUDIO'}</div>
-          <span className="saving" role="status">{lesson.id&&!issue&&<HardDrive/>}{status}</span></div>
-          <div className="rename"><h1>{lesson.title}</h1><button disabled={saving} className="bare" aria-label="Edit lesson details" title="Rename, add an assignment or include a transcript" onClick={()=>open('details')}><Pencil/></button></div>
+          {intro?<a className="judge" href="./judge.html">Judge guide <span aria-hidden="true">→</span></a>:<span className="saving" role="status">{lesson.id&&!issue&&<HardDrive/>}{status}</span>}</div>
+          <div className="rename"><h1>{intro?"Hear the missing graph":lesson.title}</h1><button disabled={saving} className="bare" aria-label="Edit lesson details" title="Rename, add an assignment or include a transcript" onClick={()=>open('details')}><Pencil/></button></div>
+          {intro&&<p className="intro-line">A blind student hears “See that dip?” in a recording. {kickoff?'Choose Play with Plotline to hear the curve and its values.':'Plotline adds pitch and spoken values to the recording.'}</p>}
         </div>
         <div className="mode-tools">
           {lesson.sample&&<button className="lab-launch" id="kepler-lab" onClick={()=>open('lab')}><TelescopeIcon/>Try NASA data</button>}

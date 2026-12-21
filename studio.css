@@ -271,3 +271,14 @@ main .handoff{grid-template-columns:repeat(2,minmax(0,1fr))}
   .player .transport .switcher button{font-size:.84rem;padding-inline:4px}
   .player .transport .switcher svg{display:none}
 }
+.title.intro{margin-top:10px;align-items:center}
+.intro .metadata{margin:0;gap:20px}
+.judge{display:inline-flex;align-items:center;gap:6px;color:#174abf;font-weight:650;min-height:44px;text-underline-offset:4px;font-size:.9rem}
+.intro-line{max-width:62ch;line-height:1.45;color:#354965;margin:5px 0 0}
+.intro .mode-tools{flex-shrink:0}
+@media(max-width:900px){
+  .title.intro{margin-top:2px;align-items:stretch}
+  .intro .metadata{justify-content:space-between}
+  .intro-line{font-size:.94rem;margin:0}
+  .intro h1{font-size:clamp(1.45rem,6.7vw,2rem)}
+}
