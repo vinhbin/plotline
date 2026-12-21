@@ -53,10 +53,13 @@ with sync_playwright() as pw:
     assert page.locator('tbody tr').count()==49
     page.keyboard.press('Escape')
     button('Previous graph').click()
-    for w in [320,390,768,1024]:
+    for w in [320,375,390,768,1024,1280,1920]:
         page.set_viewport_size({'width':w,'height':844})
         shot('mobile' if w==390 else str(w))
         assert not page.evaluate('document.documentElement.scrollWidth>innerWidth')
+        assert page.locator('.lab-launch').bounding_box()['y'] < 350
+        assert page.locator('#compare').bounding_box()['height'] >= 54
+        assert page.evaluate('''()=>[...document.querySelectorAll('button,select')].every(b=>!b.offsetWidth||(b.offsetHeight>=44&&b.offsetWidth>=44))''')
     page.set_viewport_size({'width':390,'height':844})
     audit('mobile')
     button('Edit A repeating signal').click()

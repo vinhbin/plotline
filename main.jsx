@@ -1,6 +1,6 @@
 import React,{useState,useMemo,useEffect,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
-import {Plus,AudioLines,Download,Upload,Play,Pause,SkipBack,SkipForward,Pencil,Check,Clock3,HelpCircle,Trash2,FileAudio,X,BookOpen,ArrowRight,MonitorPlay,ChartNoAxesCombined,Table2,Volume2,FolderOpen,Eye,FilePenLine,HardDrive,LibraryBig,Headphones} from 'lucide-react'
+import {Plus,AudioLines,Download,Upload,Play,Pause,SkipBack,SkipForward,Pencil,Check,Clock3,HelpCircle,Trash2,FileAudio,X,BookOpen,ArrowRight,MonitorPlay,ChartNoAxesCombined,Table2,Volume2,FolderOpen,Eye,FilePenLine,HardDrive,LibraryBig,Headphones,Telescope as TelescopeIcon} from 'lucide-react'
 import '@fontsource-variable/dm-sans'
 import '@fontsource/ibm-plex-mono/500.css'
 import {RATE,render,mapPosition,wav,time,parseCSV,describe,trace} from './core'
@@ -249,9 +249,13 @@ function Workspace({lesson,load,restore,status,issue,saving}) {
     if(lesson.cues.length>=20){setError('This lecture already has 20 graphs. Remove one before adding a slide.');return}
     setDraft({csv,title,text});open('add')
   }
+  const tools=(<nav><button className="bare" onClick={()=>open('help')} aria-label="How it works"><HelpCircle/><span>How it works</span></button>
+        <button disabled={!cue} onClick={()=>open('preview')}><Headphones/>Student preview</button>
+        <button className="blue" disabled={!cue} onClick={()=>open('export')}><Download/>Export</button></nav>)
   const sourceTime=original?seconds:mapPosition(seconds,mix.plan,true)
   return <>
-    {kickoff&&<a className="skip" href="#compare">Skip to the audio comparison</a>}
+    {kickoff&&<a className="skip" href="#compare">Skip to With Plotline</a>}
+    {lesson.sample&&<a className="skip" href="#kepler-lab">Skip to NASA data</a>}
     <a className="skip" href="#slide-reader">Skip to slide reader</a>
     <audio ref={audio} onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onEnded={()=>{setPlaying(false);setSeconds(duration)}}/>
     <header className="top"><div>
@@ -260,9 +264,7 @@ function Workspace({lesson,load,restore,status,issue,saving}) {
         <button className="bare" onClick={()=>open('library')} disabled={saving}><LibraryBig/>Library</button>
         <button className="start" onClick={()=>open('new')} disabled={saving}><Plus/>New lecture</button>
       </div>
-      <nav><button className="bare" onClick={()=>open('help')} aria-label="How it works"><HelpCircle/><span>How it works</span></button>
-        <button disabled={!cue} onClick={()=>open('preview')}><Headphones/>Student preview</button>
-        <button className="blue" disabled={!cue} onClick={()=>open('export')}><Download/>Export</button></nav>
+      <div className="studio-tools-top">{tools}</div>
     </div></header>
     <main>
       <div className="title">
@@ -271,11 +273,10 @@ function Workspace({lesson,load,restore,status,issue,saving}) {
           <span className="saving" role="status">{lesson.id&&!issue&&<HardDrive/>}{status}</span></div>
           <div className="rename"><h1>{lesson.title}</h1><button disabled={saving} className="bare" aria-label="Edit lesson details" title="Rename, add an assignment or include a transcript" onClick={()=>open('details')}><Pencil/></button></div>
         </div>
-        <div className="mode-tools"><div className="slide-import" id="slide-reader" tabIndex="-1" onClickCapture={stop}><ChartCamera label="Read a slide" onApply={cameraApply}/></div>
-        <div className="switcher" role="group" aria-label="Listening mode">
-          <button aria-pressed={original} onClick={()=>mode(true)}>Original</button>
-          <button aria-pressed={!original} onClick={()=>mode(false)}><AudioLines/>Described</button>
-        </div></div>
+        <div className="mode-tools">
+          {lesson.sample&&<button className="lab-launch" id="kepler-lab" onClick={()=>open('lab')}><TelescopeIcon/>Try NASA data</button>}
+          <div className="slide-import" id="slide-reader" tabIndex="-1" onClickCapture={stop}><ChartCamera label="Read a slide" onApply={cameraApply}/></div>
+</div>
       </div>
       {issue&&<div role="alert" className="save-issue">{issue}
         <div className="tools"><button onClick={()=>backup(lesson)}>Download backup</button><button onClick={()=>load(copyProject(lesson),true)}>Retry as a copy</button></div>
@@ -287,12 +288,12 @@ function Workspace({lesson,load,restore,status,issue,saving}) {
           compareControls={kickoff&&<div className="comparison" role="group" aria-labelledby="question">
             <p id="question">When does the star get dimmest?</p>
             <div className="comparison-buttons">
-              <button id="compare" aria-pressed={comparison==='plain'} onClick={()=>compare('plain')}>
+              <button id="compare" className="described" aria-pressed={comparison==='described'} onClick={()=>compare('described')}>
+                {comparison==='described'?<Pause fill="currentColor"/>:<Play fill="currentColor"/>}
+                {comparison==='described'?'Stop':'Play with Plotline'} <span>10s</span></button>
+              <button className="lecture-only" aria-pressed={comparison==='plain'} onClick={()=>compare('plain')}>
                 {comparison==='plain'?<Pause fill="currentColor"/>:<Play fill="currentColor"/>}
                 {comparison==='plain'?'Stop':'Lecture only'} <span>4s</span></button>
-              <button className="described" aria-pressed={comparison==='described'} onClick={()=>compare('described')}>
-                {comparison==='described'?<Pause fill="currentColor"/>:<AudioLines/>}
-                {comparison==='described'?'Stop':'With Plotline'} <span>10s</span></button>
             </div>
             <span className="sr-only" role="status">{result}</span>
           </div>}
@@ -310,13 +311,18 @@ function Workspace({lesson,load,restore,status,issue,saving}) {
               <button className="bare edit" disabled={saving} aria-label={'Edit '+p.title} onClick={()=>{jump(i);open('edit')}}><Pencil/></button>
             </div>)}
           </div>
-          {cue&&<div className="summary">{kickoff?<><span><Headphones/>Listen for the dip</span><p>{result||'For a blind student, the recording leaves out the graph. Hear the missing values and follow the line by pitch.'}</p></>:<><span><Volume2/>{cue.numbers?'Spoken coordinates':cue.voice?'Spoken description':'Written description'}</span><p>{cue.text}</p></>}{cue.csv===keplerCSV&&<small>NASA Kepler / STScI MAST · Hours since first observation</small>}
+          {cue&&<div className="summary">{kickoff?<><span><Headphones/>Listen for the dip</span><p>{result||'The instructor points to a graph. For a blind student following by ear, Plotline reads the low point and plays the curve as sound.'}</p></>:<><span><Volume2/>{cue.numbers?'Spoken coordinates':cue.voice?'Spoken description':'Written description'}</span><p>{cue.text}</p></>}{cue.csv===keplerCSV&&<small>NASA Kepler / STScI MAST · Hours since first observation</small>}
           {active.quiet&&<small>Quiet audio found. Check the pause for a split word.</small>}
           {active.forced&&<small role="alert">No silence found. Listen for a split word and adjust the start time.</small>}</div>}
-                  {lesson.sample&&<button className="lab-launch" onClick={()=>open('lab')}><AudioLines/><span>Try real NASA data<small>Measure a planet’s orbit by ear</small></span><ArrowRight/></button>}
+
         </section>
+        <div className="studio-tools-mobile">{tools}</div>
         <section className="panel player" aria-label="Playback">
           <div className="transport">
+        <div className="switcher" role="group" aria-label="Listening mode">
+          <button aria-pressed={original} onClick={()=>mode(true)}>Original</button>
+          <button aria-pressed={!original} onClick={()=>mode(false)}><AudioLines/>Described</button>
+        </div>
             <div className="buttons">
               <button className="bare" onClick={()=>jump(index-1)} disabled={!index} aria-label="Previous graph"><SkipBack fill="currentColor"/></button>
               <button className="play blue" onClick={play} aria-label={playing?'Pause lecture':'Play lecture'}>{playing?<Pause fill="currentColor"/>:<Play fill="currentColor"/>}</button>
@@ -335,7 +341,7 @@ function Workspace({lesson,load,restore,status,issue,saving}) {
       </div>}
       <section className="handoff" aria-label="Prepare for class">
         <button disabled={saving} onClick={()=>open('details')}><FilePenLine/><span>Assignment & transcript<small>{lesson.instructions?'Edit your directions':'Add instructions for your class'}</small></span></button>
-        <button disabled={!cue} onClick={()=>open('preview')}><Eye/><span>Try the student player<small>Compare points and take notes</small></span></button>
+
         <button onClick={()=>backup(lesson)}><Download/><span>Back up project<small>Keep an editable copy with audio</small></span></button>
       </section>
     </main>
@@ -353,7 +359,7 @@ function Workspace({lesson,load,restore,status,issue,saving}) {
       {mix.plan.map(p=><section key={p.at}><h3>{p.title}</h3><p>Requested at {p.at}s · Placed at {time(p.offset/RATE)}s in the original · Starts at {time(p.start/RATE)}s in the export</p><p>{time((p.audio.length-p.extra)/RATE)}s reused · {time(p.extra/RATE)}s added{p.forced?' · Forced pause, review for split words.':p.quiet?' · Inserted during low-level audio. Review the pause.':''}</p></section>)}
     </Modal>}
     {modal==='help'&&<Modal name="How Plotline works" close={close}>
-      <p>Plotline puts graphs into lecture audio for blind and low-vision students. Try Lecture only and With Plotline in the sample, or choose Read a slide to explore a curve from a photo.</p>
+      <p>Plotline puts graphs into lecture audio for blind and low-vision students. Try Play with Plotline and Lecture only in the sample, or choose Read a slide to explore a curve from a photo.</p>
       <h3>Explore a graph</h3><p>Select a cue and choose Hear graph. Pitch follows the line from left to right, with a separate scale for each graph. Tab to the graph and use the arrow keys for exact points. The list button opens its data table.</p>
       <h3>Make a lesson</h3><p>Open a recording, seek to the graph, and add a cue. Upload two columns of numeric data, review the description, and save. Add up to 20 graphs.</p>
       <p>Plotline looks for digital silence starting within six seconds of a cue. If none fits, it adds time. When no digital silence is available, it looks for a quiet moment or pauses at your exact cue. Review forced pauses for split words. Check the Student preview and export a self-contained HTML lesson or WAV. Saved changes persist in this browser profile. Library lets you back up or restore projects.</p>

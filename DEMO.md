@@ -8,13 +8,13 @@ For an eligible College/University team. Start with a clean sample and system au
 
 Press **Lecture only**. Allow four seconds. Then say “A blind student hears the instructor, but the graph is missing. Listen again.”
 
-Press **With Plotline**. Allow ten seconds for the same opening sentence, the missing number and the pitch trace.
+Press **Play with Plotline**. Allow ten seconds for the same opening sentence, the missing number and the pitch trace.
 
 ## 0:24–0:57 · Measure an orbit
 
 **Say** “Hour six, ninety-eight percent. Now let’s try actual measurements from NASA’s Kepler mission. Can we use the dips to work out how long a planet takes to orbit its star?”
 
-Open **Try real NASA data**, then **Hear graph**. Let the thirteen-second trace play.
+Open **Try NASA data**, then **Hear graph**. Let the thirteen-second trace play.
 
 Choose **Next dip**, **Pin reading**, then **Next dip**.
 

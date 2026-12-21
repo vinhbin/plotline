@@ -173,3 +173,101 @@ dialog header{position:sticky;top:-24px;z-index:2;background:white}
 .showcase .row{padding-block:2px}
 .showcase .summary p{font-size:.94rem}
 .showcase .summary{padding-bottom:0}
+
+/* Give the two listening paths priority over the authoring controls. */
+.studio-tools-mobile{display:none}
+.studio-tools-top{margin-left:auto}
+main .handoff{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mode-tools{align-items:stretch;gap:10px}
+.mode-tools .lab-launch{margin:0;gap:10px;background:white;color:#1045ab;border-color:#b0c6f1;min-height:48px;padding:0 17px;box-shadow:0 2px 5px #16396509}
+.mode-tools .lab-launch:hover{background:#e1ebff}
+.mode-tools .lab-launch svg{width:21px;height:21px}
+.mode-tools .slide-import{background:white;border-color:#c8d4e4}
+.mode-tools .slide-import>button{font-weight:600;color:#173158;min-height:46px}
+.comparison-buttons button.described{min-height:54px;padding:12px 21px;font-size:1.04rem;font-weight:730;gap:12px;background:#ffd08e;color:#071e3e;box-shadow:0 3px 9px #020d253a}
+.comparison-buttons .described svg{width:20px;height:20px}
+.comparison-buttons .lecture-only{background:transparent;border-color:transparent;font-size:.94rem}
+.comparison-buttons .lecture-only:hover{background:#fbfeff16}
+.comparison-buttons .lecture-only svg{width:13px;height:13px}
+.comparison-buttons .described[aria-pressed=true]{box-shadow:0 0 0 3px white;background:#ffe8c6}
+.player .transport .buttons{order:-1}
+.player .switcher{margin-left:10px;order:3}
+.player .switcher button{padding:6px 13px}
+.showcase .cues .row{padding-block:6px}
+.showcase .cues .summary{margin-bottom:6px}
+.top button,main button,main .speed select,dialog button,dialog select,dialog .fileButton,.preview-bar a{min-height:44px;min-width:44px}
+.player .buttons .play{min-height:48px;min-width:48px}
+@media(max-width:1090px){
+  .player .transport{flex-wrap:wrap}
+  .player .legend{order:4;justify-content:center;width:100%}
+  .player .switcher{margin-left:auto}
+}
+@media(max-width:820px){
+  .studio-tools-top{display:none}
+  .studio-tools-mobile{display:block;grid-row:2}
+  .studio-tools-mobile nav{gap:8px}
+  .studio-tools-mobile nav span{display:none}
+  .studio-tools-mobile nav button:not(.bare){flex:1}
+  .studio-tools-mobile nav button.bare{background:white;border:1px solid var(--edge)}
+  .panel.player{grid-row:3}
+  .top>div{padding:8px 0}
+  .title{margin:14px 0;gap:10px}
+  .metadata{margin:0}
+  .mode-tools{justify-content:flex-start}
+  .mode-tools .lab-launch,.mode-tools .slide-import>button{font-size:.94rem}
+  .projectnav{gap:8px}
+  .projectnav button,.top nav button{min-height:44px}
+  main .handoff{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .top>div,main{width:min(94%,560px)}
+  .desk{gap:12px}
+  .metadata .saving:empty{display:none}
+  .title .mode-tools>*{flex:1;justify-content:center}
+  .title .mode-tools button{padding-inline:7px}
+  .title .mode-tools .slide-import>button{width:100%}
+  .comparison p{font-size:1rem;margin:18px 0 12px}
+  .showcase .plot{padding-inline:17px}
+  .showcase .axis{margin:18px 0 16px}
+  .comparison .comparison-buttons .described{font-size:.99rem;gap:8px;min-height:54px;padding:10px}
+  .comparison .comparison-buttons .lecture-only{font-size:.9rem;flex:0 0 auto;padding:8px 3px}
+  .comparison .comparison-buttons button span{display:none}
+  .player .switcher{margin:0;width:100%}
+  .player .switcher button{flex:1}
+  .player .transport{gap:8px}
+  .transport .buttons{gap:7px}
+  .player .speed select{width:65px;padding-inline:3px}
+  main .player .buttons .bare,.player .buttons .play{width:44px;min-width:44px}
+  .plot-toolbar .listen{padding-inline:7px}
+  .dialog .fileButton,.fileButton{min-height:44px}
+  .plot-toolbar .readout{font-size:.74rem}
+}
+@media(max-width:374px){
+  .mode-tools .lab-launch,.mode-tools .slide-import>button{font-size:.85rem;gap:5px}
+  .comparison .comparison-buttons .described{font-size:.89rem;padding-inline:6px}
+  .comparison .comparison-buttons .lecture-only{font-size:.8rem;gap:4px}
+  .comparison .comparison-buttons .lecture-only svg{display:none}
+  .player .transport{gap:5px}
+  .player .buttons{gap:1px}
+  .player .stamp{font-size:.7rem}
+  .player .speed select{width:57px}
+  .panel.player{padding-inline:10px}
+  .studio-tools-mobile nav button:not(.bare){padding-inline:6px}
+}
+.plot-toolbar .bare,.player .switcher button{min-width:44px;min-height:44px}
+.player .switcher{gap:8px}
+.comparison-buttons button{transition:background .18s,box-shadow .18s}
+@media(max-width:640px){
+  .comparison-buttons button.described{min-height:56px}
+  .comparison-buttons .lecture-only{min-height:48px}
+  .mode-tools,.projectnav,.buttons{gap:8px}
+  .edit{flex-shrink:0}
+}
+
+@media(max-width:365px){
+  .player .stamp{margin-left:auto}
+  .player .transport .speed{order:3;margin-left:0}
+  .player .transport .switcher{order:2;width:calc(100% - 66px)}
+  .player .transport .switcher button{font-size:.84rem;padding-inline:4px}
+  .player .transport .switcher svg{display:none}
+}

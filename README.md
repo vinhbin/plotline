@@ -21,11 +21,11 @@ Open [http://127.0.0.1:4312](http://127.0.0.1:4312). The first load opens a samp
 
 ## First ten seconds
 
-Select **With Plotline**. The same opening sentence the instructor says in **Lecture only** is followed by a spoken brightness reading and the falling and rising pitch of the graph. The described excerpt lasts about 9.94 seconds. Tab first for a skip link straight to the comparison. The sample uses synthetic voices and teaching curves.
+Select **Play with Plotline**. The same opening sentence the instructor says in **Lecture only** is followed by a spoken brightness reading and the falling and rising pitch of the graph. The described excerpt lasts about 9.94 seconds. Tab first for a skip link straight to the comparison. The sample uses synthetic voices and teaching curves.
 
 ### Measure an orbit with real data
 
-1. Select **Try real NASA data** to open a separate, downloadable experiment with 433 measured brightness readings for TrES-2. It leaves your studio project alone.
+1. Select **Try NASA data** to open a separate, downloadable experiment with 433 measured brightness readings for TrES-2. It leaves your studio project alone.
 2. Choose **Hear graph**. Listen for repeated drops in pitch. The graph maps 231.9696 hours to 12.99 seconds.
 3. At the default threshold of 99% of median brightness, choose **Next dip → Pin reading → Next dip**. The first two local lows occur at hours 52.9656 and 112.7971, a difference of **59.8315 hours**. Try another pair. A roughly 59-hour interval suggests an orbital period. A single measured interval has sampling error.
 4. Change the threshold or open the exact table. Each consecutive group below the threshold contributes one lowest reading. Gaps can hide or merge events. This classroom exercise uses a known planet. The threshold alone cannot confirm a new planet. [Data source and reproduction](research/README.md).
