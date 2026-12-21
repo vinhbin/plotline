@@ -64,7 +64,7 @@ Three prior project patterns informed the tests. [Heard](https://aibuilderschall
 | Fixture | Added if always paused | Added by Plotline | Judgment |
 |---|---:|---:|---|
 | Three ten-second recordings with 5s, 1s and 0s of silence | 9.00 s | 5.28 s | 41.3% less added time. All inserted bytes and nonzero source orders preserved |
-| Synthetic astronomy lesson with three spoken cues and traces | 29.19 s | 13.67 s | Original 39.61 s. Export 53.28 s. Checked final PCM bytes for each cue and source segment |
+| Synthetic astronomy lesson with three spoken cues and traces | 26.30 s | 13.67 s | Original 39.61 s. Export 53.28 s. Checked final PCM bytes for each cue and source segment |
 | Room-tone fixture with no expendable zero run | 2.00 s | 2.00 s | No time saved. Full cue inserted during a quieter window |
 | Continuously active source | 3.00 s | 3.00 s | No time saved. Forced pause flagged |
 
@@ -87,6 +87,31 @@ The [brief](https://cosmohacks.devpost.com/), [rules](https://cosmohacks.devpost
 | Presentation | [Timed demonstration](DEMO.md) with an audible source comparison | Review final recording, division announcement, captions and public links |
 
 Tie-break order is impact and theme fit, then functionality, then technical implementation. [Eligibility and AI disclosure](SUBMISSION.md) remain separate.
+
+## Class workflow · second iteration
+
+A successful result requires an instructor to import a recording, associate at least two charts, close the studio, recover the editable project and hand a student an independent file. A missing datum or wrong label must never silently become a measurement. Someone reading the chart should be able to find the source value. This extends the original scope with a camera-based estimate for a single visible line. Camera output is labeled relative to the image and separated from calibrated CSV measurements.
+
+### Community evidence
+
+In a [Royal Society first-person account](https://royalsociety.org/about-us/who-we-are/diversity-inclusion/case-studies/scientists-with-disabilities/wanda-diaz-merced/), a blind astronomer describes struggling to access board work as a student and the importance of independently exploring a dataset. In a [Vision Australia Radio interview](https://www.visionaustralia.org/news/2022-03-23/studio-1-update-blind-astronomer-explores-space-through-sound) the researcher describes teaching blind and low-vision listeners to identify signatures in recordings. These are direct accounts of experience in astronomy. They motivate the design and establish no outcome for this product. Neither source tested or endorsed Plotline.
+
+### What changed and how to check it
+
+| User decision | Mechanism | Observable check |
+|---|---|---|
+| Does the spoken line identify the time of minimum brightness? | The same PCM prefix feeds both opening buttons. The second appends a spoken answer and a trace from the displayed data | The first clip lasts about 3.85 s. The second completes in 9.94 s. The answer appears after the comparison |
+| Where can the graph go? | Quiet runs from 50 ms windows compete with evenly spaced fallback positions. Dynamic programming selects a strictly ordered sequence, preferring quiet candidates, then less uncovered trace time and smaller distance to the anchor. The placement pass uses tone duration as a proxy. The sample renderer rechecks the full voice-plus-tone length | Upload several graphs in file order. Try continuous speech. A teacher must confirm the subject and edit suggested times |
+| Which values are spoken? | The locally generated clips spell signed integers and decimal digits. A constant series is announced separately. Unsupported scientific notation prompts a manual alternative. The numeric voice says X and Y. It does not read axis units | Compare a signed decimal to its source table. Choose a recorded explanation to include context. The automated test verifies token sequences and clip bounds. It does not establish perceptual quality |
+| Can two tabs overwrite a lesson? | An IndexedDB transaction checks the stored revision and updates the audio blob and metadata together. A conflicting write keeps the draft in memory. Deletion requires the typed title | Reload, duplicate, delete and restore an editable backup. Use a copy to resolve conflicts. Backups retain decoded audio as Float32 samples |
+| Can a student verify an orbit estimate? | The downloadable HTML embeds observed points, audio, script and style. Keyboard, pitch and table controls read the same array. Below-threshold groups supply candidate lows. Pinning compares exact coordinates and exports a note | At 99%, four groups occur. The first two low readings are 59.8315 h apart. Threshold choice and missing observations matter. This exercise is not a planet-detection method |
+
+### Reproducible checks
+
+- **qa-class.py** serves the static bundle under a nested prefix, imports an audio file and charts, rejects a malformed chart, adds instructions, attaches a voice clip, reloads, removes and restores the project, and opens the actual student download without networking. The class test uses test fixture audio for attachment mechanics only. Its statement is not a factual caption of that arbitrary chart.
+- **qa-listen.py** verifies the comparison using keyboard focus, the NASA measurement in both preview and offline file, and a practice image becoming a relative draft. This exercises a generated practice slide. It provides no physical-camera reliability estimate.
+- **projects.test.js** checks backup validation, precise samples, pronunciation tokens and placement. **qa-storage.py** confirmed a stale tab cannot overwrite a newer version and that an editable backup remains available after a simulated storage failure. **qa.py** and **qa-static.py** check the previous playback, voice and import/export paths. No blind-student sessions, educator interviews or real classroom trials have taken place.
+- The starter WAV was revised to include the instructor’s question and a shorter description. The current duration table above uses the regenerated files. The three controlled timing fixtures remain unchanged.
 
 ## Component credits
 

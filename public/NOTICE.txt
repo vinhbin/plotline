@@ -1,6 +1,6 @@
 Plotline third-party credits
 
-The lecture and four description WAVs use the Piper en_US-ljspeech-medium model to synthesize the project's own scripts. The voice model repository lists MIT terms. Its training data, LJ Speech, is public domain. Neither model weights nor the speech engine are distributed here.
+The lecture, four descriptions and coordinate audio clips use the Piper en_US-ljspeech-medium model to synthesize the project's own scripts. The voice model repository lists MIT terms. Its training data, LJ Speech, is public domain. Neither model weights nor the speech engine are distributed here.
 https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/medium/MODEL_CARD
 https://keithito.com/LJ-Speech-Dataset/
 

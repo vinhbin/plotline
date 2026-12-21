@@ -26,7 +26,7 @@ def write(name,pcm):
         f.setparams((1,2,rate,0,'NONE','not compressed'))
         f.writeframes(pcm.tobytes())
 source=np.zeros(873416,dtype=np.int16)
-for c,n,(a,b) in zip(lesson['clips'],[118818,146716,139980],[(992,81783),(303275,436873),(481859,618766)]):
+for c,n,(a,b) in zip(lesson['clips'],[55000,146716,139980],[(992,81783),(303275,436873),(481859,618766)]):
     write(c['file'],say(c['text'],n))
     source[a:b]=say(c['lecture'],b-a)
     source[b-1]=1

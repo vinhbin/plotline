@@ -2,8 +2,8 @@ export const keplerNarration='Kepler observed four dips in brightness roughly fi
 export const title='Finding exoplanets'
 export const clips=[
   {title:'The transit dip', at:3.7, file:'transit', pause:10,
-    lecture:'Notice what happens here as a planet crosses in front of its star.',
-    text:'Brightness falls from one hundred percent to ninety eight percent at hour six, then recovers.',
+    lecture:'See that dip? A planet just crossed in front of this star.',
+    text:'Brightness reaches ninety eight percent at hour six.',
     csv:'Hours,Brightness (%)\n'+[100,99.95,100,99.96,99.9,99.25,98.2,98,98.17,99.3,99.92,99.97,100,99.94,100].map((y,i)=>[0,1,2,3,4,4.4,5,6,7,7.6,8,9,10,11,12][i]+','+y).join('\n')},
   {title:'A repeating signal', at:19.8, file:'repeat', pause:2,
     lecture:'One dip alone could be noise. Watch for the same pattern to repeat throughout this longer observation.',
@@ -15,4 +15,3 @@ export const clips=[
     csv:'Radius ratio (%),Light blocked (%)\n'+Array.from({length:21},(_,i)=>i+','+i*i/100).join('\n')},
 ]
 export const ending = 'This is a simplified model. Real observations also include noise and changes in the star itself.'
-

@@ -1,43 +1,49 @@
-# Plotline · 2 minute 30 second recording plan
+# Plotline · 2-minute 30-second demo script
 
-Draft for an eligible College/University team. Start with a fresh sample, headphones, system-audio capture and accurate captions. Keep the pitch traces audible. Leave voice-over gaps for the app. These are proposed beats, not a claim that a final submission video has been approved.
+For an eligible College/University team. Start with a clean sample and system audio capture. Caption the spoken audio and identify the direction of pitch changes. Leave the app’s voices and tones audible.
 
-## 0:00–0:20 · Listen without a slide
+## 0:00–0:24 · The missed graph
 
-**Say** “College/University division. This is Plotline. Imagine studying for an astronomy exam by listening to a lecture.”
+**Say** “College/University division. Imagine studying for an astronomy exam from a recording. When did the star get dimmest?”
 
-Select Original. Play the first sentence, then pause.
+Press **Lecture only**. Allow four seconds. Then say “A blind student hears the instructor, but the graph is missing. Listen again.”
 
-**Say** “The instructor is pointing to a graph. If you’re listening without the slide, when does the star get dimmest? How much light disappears?”
+Press **With Plotline**. Allow ten seconds for the same opening sentence, the missing number and the pitch trace.
 
-## 0:20–0:44 · Put the missing information back
+## 0:24–0:57 · Measure an orbit
 
-Choose Described and select The transit dip. Play the cue and let the whole description and tone finish. Pause.
+**Say** “Hour six, ninety-eight percent. Now let’s try actual measurements from NASA’s Kepler mission. Can we use the dips to work out how long a planet takes to orbit its star?”
 
-**Say** “The low point comes at hour six. Brightness falls to ninety-eight percent. You hear the shape, too. The note rises as the light returns.”
+Open **Try real NASA data**, then **Hear graph**. Let the thirteen-second trace play.
 
-## 0:44–1:10 · Check the claim
+Choose **Next dip**, **Pin reading**, then **Next dip**.
 
-Tab to the graph slider. Move right once to show 98.17 at hour seven, then left. Open the table briefly.
+**Say** “The lowest readings in those first two groups are about sixty hours apart. That’s one estimate. Try the other pairs or change the threshold and check the raw observations.”
 
-**Say** “You can check an exact value one point at a time or open the table. The instructor supplies two columns and the time the graph appears. The horizontal axis sets playback time. Higher values make higher notes. Each graph uses its own range.”
+## 0:57–1:22 · Make the next lecture
 
-## 1:10–1:42 · Try observed data
+Close the lab. Choose **New lecture → Try sample files** to show the automated match without opening private recordings.
 
-Edit A repeating signal. Load Kepler · TrES-2. Save. Press Hear graph and leave room for the four dips.
+**Say** “An instructor can choose audio and a set of graphs. These practice files use the same editor. Plotline checks for quiet intervals and keeps the graphs in order. The instructor checks each topic, corrects timing, and can attach their own voice.”
 
-**Say** “The initial curves were teaching examples. These are 433 actual observations from NASA’s Kepler mission. Listen for the dips about fifty-nine hours apart.”
+Choose **Create lesson**, play one generated coordinate cue, then pause.
 
-Point to 112.7971 hours and 98.5923 percent. Show the NASA attribution. Stop preview if necessary.
+## 1:22–1:45 · When you only have a slide
 
-## 1:42–2:07 · Explain a hard case
+Choose **Read a slide → Try a practice slide → Play curve**. Let it play, then inspect the relative low point.
 
-Open View timing. Use the figures currently on screen. The Kepler cue lasts longer than the starter cue.
+**Say** “A student can also take a picture of a single colored line. Pitch follows its relative height. There are no measured units here. If exact values matter, use the original data table.”
 
-**Say** “Plotline renders speech locally and measures each sound in samples. The first description fits inside a pause. The longer graph needs extra time. It only spends digital silence. When there’s no suitable gap, it inserts time and asks the author to check the transition.”
+Close the reader. Show **Library** and a saved project. Close the dialog.
 
-## 2:07–2:30 · Hand it to a student
+## 1:45–2:13 · Give it to a student
 
-Export the HTML study sheet and open the downloaded file. Play from the second cue and expand the data table.
+Open **Student preview**, download the lesson and open it from disk. Use the slider and add a reading to study notes.
 
-**Say** “The student can keep a WAV or this offline study sheet with jump buttons and all the values. Codex assisted extensively with design, code and testing. We verified audio timing and preservation. The next question for students is whether pitch improves understanding compared with spoken coordinates alone.”
+**Say** “The student gets one browser file with the lecture, graph audio, instructions and tables. It works offline. Each arrow key moves one observation. Pin two readings and their differences go into downloadable notes.”
+
+## 2:13–2:30 · Evidence and disclosure
+
+**Say** “A controlled three-clip test added 5.28 seconds versus nine seconds with full pauses. The editor preserved all nonzero decoded source samples. Codex helped extensively with design, implementation and testing. Student learning and real classroom use still need evaluation.”
+
+End with the downloadable file and a visible note that this demonstration uses synthetic lecture audio and a separate observed Kepler series.

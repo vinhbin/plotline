@@ -26,7 +26,7 @@ function Sky({sample,number}) {
   </svg>
 }
 
-export default function Plot({cue,number,sample,progress,hear,preview,table,pointTone}) {
+export default function Plot({cue,number,sample,progress,hear,preview,table,pointTone,opening,compareControls}) {
   const [idx,setIdx]=useState(null)
   if(!cue) return <div className="empty"><ChartSpline size={42}/><h2>Give a graph a voice</h2><p>Add a cue using two columns of data. Plotline will turn the shape into sound.</p></div>
   const {points,xLabel,yLabel,lo,hi}=cue.chart
@@ -35,9 +35,13 @@ export default function Plot({cue,number,sample,progress,hear,preview,table,poin
   function inspect(i){setIdx(i); pointTone(trace([{u:0,v:points[i].v},{u:1,v:points[i].v}],.19))}
   const tidy=n=>Number(n.toPrecision(4))
   const u=progress??focus.u
+  const right=progress===null?null:Math.max(1,points.findIndex(p=>p.u>=u))
+  const left=right?points[right-1]:null
+  const cursorV=right?left.v+(points[right].v-left.v)*(u-left.u)/(points[right].u-left.u):focus.v
   return <section className="plot" aria-label="Graph explorer">
     <Sky sample={sample} number={number}/>
-    <div className="plot-heading"><span className="eyebrow">GRAPH {String(number+1).padStart(2,'0')}</span><h2>{cue.title}</h2></div>
+    <div className="plot-heading"><span className="eyebrow">{opening?'FROM THE LECTURE':'GRAPH '+String(number+1).padStart(2,'0')}</span><h2>{opening?'“See that dip?”':cue.title}</h2></div>
+    {compareControls}
     <div className="axis"><span>{yLabel}</span><span>{xLabel} →</span></div>
     <div className="drawing">
       {[0,.5,1].map(v=><div key={v} style={{top:v*100+'%'}} className="rule"><span>{hi===lo?(v===.5?hi:''):tidy(hi-(hi-lo)*v)}</span></div>)}
@@ -49,7 +53,7 @@ export default function Plot({cue,number,sample,progress,hear,preview,table,poin
       </svg>
       {points.length<50&&points.map(p=><i key={p.x} className="point" style={{left:p.u*100+'%',top:(1-p.v)*100+'%'}}/>)}
       <div className="cursor" style={{left:u*100+'%'}}/>
-      {progress===null&&<i className="point selected" style={{left:u*100+'%',top:(1-focus.v)*100+'%'}}/>}
+      <i className="point selected" style={{left:u*100+'%',top:(1-cursorV)*100+'%'}}/>
       <input className="invisible" type="range" min="0" max={points.length-1} aria-label="Explore graph points" aria-valuetext={xLabel+' '+focus.x+', '+yLabel+' '+focus.y} value={points.indexOf(focus)} onChange={e=>inspect(+e.target.value)} onPointerDown={e=>{
         const r=e.currentTarget.getBoundingClientRect(), v=(e.clientX-r.left)/r.width
         e.preventDefault();e.currentTarget.focus()

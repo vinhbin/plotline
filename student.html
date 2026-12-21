@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src data:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Plotline student lesson</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#112744;background:#f3f6fb;font:1rem/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+body.large{font-size:1.28rem}
+main,header>div{max-width:1040px;margin:auto;padding:0 24px}
+header{background:#fff;border-bottom:1px solid #d5dfed}
+header>div,.flex,.nav,.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header>div{min-height:66px;justify-content:space-between}
+.brand{font-weight:800;letter-spacing:-.05em;font-size:1.35em;display:flex;align-items:center;gap:8px}
+.brand svg{width:31px;height:31px}
+.tag{font-size:.78em;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#536887}
+h1{font-size:clamp(1.9em,4vw,2.5em);line-height:1.14;letter-spacing:-.045em;margin:6px 0 13px}
+h2{font-size:1.28em;letter-spacing:-.03em;margin:0}
+h3,p{margin:8px 0}
+p{max-width:72ch}
+main{padding-block:24px 42px}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select,summary{min-height:44px;font-weight:650;border:1px solid #c9d5e6;background:#fff;padding:8px 12px;border-radius:10px;cursor:pointer;font-size:.93em}
+button:hover,summary:hover{background:#e9f2ff}
+button:disabled{opacity:.5;cursor:default}
+button.primary{color:#fff;background:#184fca;border-color:#184fca}
+button.primary:hover{background:#0c399b}
+button[aria-pressed=true]{background:#132744;color:white}
+:focus-visible{outline:3px solid #a64e00;outline-offset:3px}
+audio{display:block;width:100%;margin:16px 0;min-height:48px}
+.nav{margin:20px 0 14px}
+.nav select{min-width:120px;flex:1;width:100%;color:#1245b1}
+.nav label{font-weight:620}
+.panel,details{border:1px solid #d2dceb;background:white;border-radius:16px;overflow:hidden}
+.grid{display:grid;gap:14px;grid-template-columns:minmax(0,1.5fr) minmax(275px,1fr);align-items:stretch}
+.chart{background:#0c2246;color:white;border:0;padding:22px}
+.chart .tag{color:#aec9f4}
+.chart h2{font-size:1.6em;line-height:1.2;margin:6px 0 14px}
+.chart svg{display:block;width:100%;height:155px;overflow:visible;margin:16px 0}
+.axis,.ends{display:flex;gap:6px;justify-content:space-between;align-items:flex-end;color:#e4eeff;font-size:.88em}
+.chart button{background:#ffffff13;color:#fff;border-color:#ffffff65}
+.chart button:hover{background:#ffffff36}
+.chart :focus-visible{outline-color:#ffc377}
+.chart .actions{margin-top:20px}
+.inspect{padding:19px;display:flex;flex-direction:column;gap:9px}
+.small,small{font-size:.88em;color:#4a617d}
+.value{font-weight:730;font-variant-numeric:tabular-nums;font-size:1.05em}
+#values{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input[type=range]{width:100%;margin:0;min-height:36px;accent-color:#174ec5}
+#threshold{width:100px;font-size:.87em;border:1px solid #9db1cf;border-radius:7px;padding:6px;margin-left:7px;max-width:100%}
+#dipTools .actions{margin-top:7px}
+#dipTools button{padding:6px 9px}
+#dipCount{margin:4px 0 0}
+#diff{color:#1048b4;margin:0;font-weight:620}
+.description{grid-column:1/-1;padding:19px}
+.description p{margin:0;line-height:1.65;white-space:pre-wrap}
+details{margin-top:14px}
+summary{border:0;font-size:1em;padding:16px 19px}
+details>div{padding:0 19px 18px}
+#transcript,#task{white-space:pre-wrap}
+#task:not(:empty){padding:12px 15px;background:#e7edff;border-left:4px solid #194fcb;border-radius:4px 10px 10px 4px;margin-bottom:14px}
+table{text-align:left;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 6px;border-bottom:1px solid #d2dceb}
+thead{position:sticky;top:0;background:#fff}
+.tablebox{max-height:330px;overflow:auto}
+textarea{padding:12px;background:#f7f9fe;display:block;width:100%;border-radius:10px;border:1px solid #a7bad2;margin:10px 0}
+label{font-weight:660}
+.flex{justify-content:space-between}
+[hidden]{display:none!important}
+#notice{color:#ae2e0a}
+.end{margin-top:16px}
+@media(max-width:730px){
+  .grid{grid-template-columns:1fr}
+  main,header>div{padding-inline:14px}
+  .nav{gap:6px}
+  .nav>label{width:100%}
+  .nav button{padding-inline:10px}
+  .chart{padding:18px}
+  .chart svg{height:115px}
+  .chart .actions{margin-top:13px}
+  .actions{gap:7px}
+  .actions button{flex:1}
+  .nav>select{flex-basis:100%;order:-1}
+  .nav>label{display:none}
+  .nav button{flex:1}
+}
+@media(forced-colors:active){.chart svg *{stroke:CanvasText}}
+</style>
+</head>
+<body>
+<header><div>
+  <span class="brand"><svg aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#2056ce"/><path d="M7 18v4m6-11v18m7-23v28m7-20v12m6-8v4" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round"/></svg>Plotline</span>
+  <button id="large" aria-pressed="false">Larger text</button>
+</div></header>
+<main>
+<div class="tag">Student lesson · works offline</div>
+<h1 id="title"></h1>
+<div id="task"></div>
+<audio id="audio" aria-label="Described lecture" controls preload="metadata"></audio>
+<div class="flex">
+  <span class="small" id="playing">Play the full recording or jump to a graph.</span>
+  <label>Speed <select id="speed"><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select></label>
+</div>
+<p id="notice" role="alert"></p>
+<div class="nav">
+  <label for="choose">Go to graph</label><select id="choose" aria-label="Go to graph"></select>
+  <button id="prev">Previous graph</button><button id="next">Next graph</button>
+</div>
+<div class="grid">
+  <section class="chart panel" aria-labelledby="heading">
+    <div class="tag" id="number"></div>
+    <h2 id="heading" aria-live="polite"></h2>
+    <div class="axis"><span id="yName"></span><span id="xName"></span></div>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#ffc378" stop-opacity=".36"/><stop offset="1" stop-color="#ffc378" stop-opacity=".02"/></linearGradient></defs>
+      <path d="M0 0H100 M0 50H100 M0 100H100" fill="none" stroke="#aec9f455" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>
+      <polygon id="fill" fill="url(#fade)"/>
+      <polyline id="line" fill="none" stroke="#ffc378" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+      <line id="pinned" stroke="#84defb" stroke-width="2" y1="0" y2="100" vector-effect="non-scaling-stroke" stroke-dasharray="4 3" visibility="hidden"/>
+      <line id="cursor" stroke="white" stroke-width="2" y1="0" y2="100" vector-effect="non-scaling-stroke"/>
+      <line id="sweep" y1="0" y2="100" stroke="#ffd7a8" stroke-width="5" vector-effect="non-scaling-stroke" visibility="hidden"/>
+    </svg>
+    <div class="ends"><span id="xMin"></span><span id="xMax"></span></div>
+    <div class="actions"><button id="cue">Play cue</button><button id="graph">Hear graph</button><button id="resume">Play from here</button></div>
+  </section>
+  <section class="inspect panel" aria-labelledby="explore">
+    <div class="flex"><h2 id="explore">Explore values</h2><span class="small" id="index"></span></div>
+    <div id="values"></div>
+    <input type="range" min="0" step="1" id="slider" aria-label="Explore graph points" aria-describedby="tip">
+    <div class="actions"><button class="primary" id="point">Hear point</button><button id="pin">Pin reading</button></div>
+    <div class="actions"><button id="low">Minimum</button><button id="high">Maximum</button></div>
+    <p id="diff" role="status"></p>
+    <div id="dipTools">
+      <label class="small" for="threshold">Find dips below</label>
+      <input id="threshold" type="number" step="any">
+      <div class="actions"><button id="dipPrev">Previous dip</button><button id="dipNext">Next dip</button></div>
+      <p id="dipCount" class="small" role="status"></p>
+    </div>
+    <div class="small" id="tip">Arrow keys move one point. Pin a reading to compare it with another.</div>
+  </section>
+  <section class="panel description">
+    <div class="flex"><h2 id="descLabel">Graph description</h2><button id="read" hidden>Read aloud</button></div>
+    <p id="description"></p>
+    <p id="source" class="small"></p>
+  </section>
+</div>
+<details id="data"><summary id="tableLabel">Data table</summary><div class="tablebox"><table><thead><tr><th scope="col" id="xt"></th><th scope="col" id="yt"></th><th scope="col">Audio</th></tr></thead><tbody></tbody></table></div></details>
+<details id="transcriptBox"><summary>Lecture transcript</summary><div id="transcript"></div></details>
+<details open><summary>Study notes</summary><div>
+  <label for="notes">Your notes stay in this tab until you download them.</label>
+  <textarea id="notes" rows="3" placeholder="What changed between the two readings?"></textarea>
+  <div class="actions"><button id="capture">Add current reading</button><button class="primary" id="save">Download notes</button></div>
+  <span role="status" id="notesStatus"></span>
+</div></details>
+<p class="small end">Time runs from left to right. Higher pitch means a higher reading within this graph. Each graph uses its own scale. Lines connect observations across gaps.</p>
+<noscript>Enable JavaScript in your browser to play this lesson.</noscript>
+</main>
+<script id="model" type="application/json">__LESSON__</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const lesson=JSON.parse($('model').textContent),audio=$('audio')
+const cues=lesson.cues
+let selected=0,index=0,pin=null,stopAt=null,context,oscillator,localVoice,frame
+const text=(id,s)=>$(id).textContent=s
+const attr=(id,k,v)=>$(id).setAttribute(k,v)
+const vertical=(id,v)=>{attr(id,'x1',v*100);attr(id,'x2',v*100)}
+const item=()=>cues[selected], point=()=>item().points[index]
+const readout=p=>item().x+' '+p[0]+', '+item().y+' '+p[1]
+const yNorm=p=>item().lo===item().hi?.5:(p[1]-item().lo)/(item().hi-item().lo)
+const xNorm=p=>(p[0]-item().points[0][0])/(item().points.at(-1)[0]-item().points[0][0])
+const delta=n=>Number(n.toPrecision(7))
+document.title=lesson.title+' · Plotline'
+text('title',lesson.title)
+text('task',lesson.task)
+text('transcript',lesson.transcript)
+$('transcriptBox').hidden=!lesson.transcript
+audio.src=lesson.audio
+$('large').onclick=()=>attr('large','aria-pressed',document.body.classList.toggle('large'))
+$('speed').onchange=()=>audio.playbackRate=Number($('speed').value)
+function stopVoice(){if(localVoice)window.speechSynthesis.cancel()}
+function pause(){stopVoice();audio.pause();stopAt=null}
+function tone(){
+  pause()
+  try{
+    context??=new AudioContext()
+    context.resume()
+    if(oscillator)oscillator.stop()
+    oscillator=context.createOscillator()
+    oscillator.frequency.value=220*Math.pow(3,yNorm(point()))
+    const gain=context.createGain(),t=context.currentTime
+    gain.gain.setValueAtTime(0,t)
+    gain.gain.linearRampToValueAtTime(.19,t+.02)
+    gain.gain.linearRampToValueAtTime(.18,t+.32)
+    gain.gain.linearRampToValueAtTime(0,t+.4)
+    oscillator.connect(gain);gain.connect(context.destination)
+    oscillator.start();oscillator.stop(t+.42)
+  }catch{text('notice','Point audio is unavailable. Read the exact values in the table.')}
+}
+function update(i,sound){
+  const c=item()
+  index=i
+  const p=point()
+  $('slider').value=i
+  attr('slider','aria-valuetext',readout(p))
+  text('index',(i+1)+' of '+c.points.length)
+  vertical('cursor',xNorm(p))
+  $('values').replaceChildren()
+  for(const [label,v] of [[c.x,p[0]],[c.y,p[1]]]){
+    const a=document.createElement('div'),b=document.createElement('div'),d=document.createElement('div')
+    b.className='small';b.textContent=label;d.textContent=v;d.className='value'
+    a.append(b,d);$('values').append(a)
+  }
+  text('pin',pin?'Clear pin':'Pin reading')
+  attr('pinned','visibility',pin?'visible':'hidden')
+  if(pin)vertical('pinned',xNorm(pin))
+  const difference=pin?delta(p[1]-pin[1]):0
+  text('diff',pin?'From '+readout(pin)+' · '+item().x+' difference '+delta(p[0]-pin[0])+' · '+item().y+' change '+(difference>0?'+':'')+difference:'')
+  if(sound)tone()
+}
+let dips=[]
+function detect(){
+  const limit=$('threshold').valueAsNumber
+  dips=[]
+  let current=-1
+  item().points.forEach((p,i)=>{
+    if(p[1]<limit){
+      if(current<0||p[1]<item().points[current][1])current=i
+    }else if(current>=0){dips.push(current);current=-1}
+  })
+  if(current>=0)dips.push(current)
+  text('dipCount',dips.length+' groups below threshold')
+  $('dipNext').disabled=$('dipPrev').disabled=!dips.length
+}
+function goLow(forward){
+  if(!dips.length)return
+  const next=forward?dips.find(i=>i>index)??dips[0]:[...dips].reverse().find(i=>i<index)??dips.at(-1)
+  update(next,true)
+  text('dipCount','Dip '+(dips.indexOf(next)+1)+' of '+dips.length+' · '+readout(point()))
+}
+$('threshold').oninput=detect
+$('dipPrev').onclick=()=>goLow(false)
+$('dipNext').onclick=()=>goLow(true)
+function fillTable(){
+  const body=document.querySelector('tbody')
+  body.replaceChildren()
+  if(!$('data').open)return
+  item().points.forEach((p,i)=>{
+    const row=body.insertRow()
+    for(const v of p)row.insertCell().textContent=v
+    const b=document.createElement('button')
+    b.textContent='Hear'
+    b.setAttribute('aria-label','Hear '+readout(p))
+    b.onclick=()=>update(i,true)
+    row.insertCell().append(b)
+  })
+}
+function select(i,seek=false){
+  if(i<0||i>=cues.length)return
+  selected=i
+  pin=null
+  const c=item()
+  if(seek){pause();audio.currentTime=c.start}
+  $('choose').value=i
+  $('prev').disabled=i===0
+  $('next').disabled=i===cues.length-1
+  text('heading',c.title)
+  text('number','Graph '+(i+1)+' of '+cues.length)
+  text('xName',c.x+' →')
+  text('yName',c.y)
+  text('xMin',c.points[0][0])
+  text('xMax',c.points.at(-1)[0])
+  text('descLabel',c.numbers?'Graph description · coordinates narrated':c.spoken?'Spoken description':'Graph description')
+  text('description',c.description)
+  text('source',c.source)
+  text('xt',c.x);text('yt',c.y)
+  text('tableLabel','Data table · '+c.points.length+' readings')
+  $('slider').max=c.points.length-1
+  const trace=c.points.map(p=>xNorm(p)*100+','+(1-yNorm(p))*100).join(' ')
+  attr('line','points',trace);attr('fill','points','0,100 '+trace+' 100,100')
+  $('dipTools').hidden=c.lo===c.hi||c.points.length<6
+  $('threshold').value=c.source.startsWith('NASA')?99:delta(c.lo+(c.hi-c.lo)*.3)
+  detect()
+  update(0,false)
+  fillTable()
+}
+function play(start,end,button){
+  if(stopAt&&Math.abs(stopAt-end)<.001&&!audio.paused){pause();return}
+  pause()
+  stopAt=end
+  audio.currentTime=start
+  audio.play().catch(e=>{if(e.name!=='AbortError')text('notice','Audio unavailable. Open this file in a full browser.')})
+  if(button)text(button,'Stop')
+}
+function synchronize(){
+  const t=audio.currentTime
+  if(stopAt!==null&&t>=stopAt-.01){pause();return}
+  const i=Math.max(0,cues.findLastIndex(c=>t>=c.start-.001))
+  if(i!==selected)select(i)
+  const c=item()
+  attr('sweep','visibility',t>=c.tone&&t<c.end?'visible':'hidden')
+  if(t>=c.tone&&t<c.end)vertical('sweep',(t-c.tone)/(c.end-c.tone))
+  text('playing',t<c.start||t>=c.end?'Lecture':t<c.tone?'Description · '+c.title:'Graph · '+c.title)
+}
+audio.onplay=()=>{
+  stopVoice()
+  function tick(){synchronize();if(!audio.paused)frame=requestAnimationFrame(tick)}
+  cancelAnimationFrame(frame);tick()
+}
+audio.ontimeupdate=()=>{if(!audio.paused)synchronize()}
+audio.onpause=()=>{
+  cancelAnimationFrame(frame)
+  attr('sweep','visibility','hidden')
+  text('graph','Hear graph');text('cue','Play cue')
+  text('playing','Paused')
+}
+$('data').ontoggle=fillTable
+cues.forEach((c,i)=>$('choose').add(new Option((i+1)+'. '+c.title,i)))
+$('choose').onchange=()=>select(+$('choose').value,true)
+$('prev').onclick=()=>select(selected-1,true)
+$('next').onclick=()=>select(selected+1,true)
+$('graph').onclick=()=>play(item().tone,item().end,'graph')
+$('cue').onclick=()=>play(item().start,item().end,'cue')
+$('resume').onclick=()=>play(item().start,null)
+$('point').onclick=tone
+$('slider').oninput=()=>update(Number($('slider').value),true)
+$('pin').onclick=()=>{pin=pin?null:point();update(index,false)}
+$('low').onclick=()=>update(item().points.findIndex(p=>p[1]===item().lo),true)
+$('high').onclick=()=>update(item().points.findIndex(p=>p[1]===item().hi),true)
+$('capture').onclick=()=>{
+  $('notes').value+=($('notes').value?'\n':'')+item().title+' — '+readout(point())+(pin?' ('+$('diff').textContent+')':'')
+  text('notesStatus','Reading added.')
+}
+$('save').onclick=()=>{
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([lesson.title+'\n\n'+$('notes').value],{type:'text/plain;charset=utf-8'}))
+  a.download='plotline-notes.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+if('speechSynthesis' in window){
+  function voices(){
+    localVoice=window.speechSynthesis.getVoices().find(v=>v.localService&&/^en/i.test(v.lang))
+    $('read').hidden=!localVoice
+  }
+  voices();window.speechSynthesis.onvoiceschanged=voices
+  $('read').onclick=()=>{
+    pause()
+    const speech=new SpeechSynthesisUtterance(item().description)
+    speech.voice=localVoice
+    window.speechSynthesis.speak(speech)
+  }
+}
+select(0)
+</script>
+</body></html>

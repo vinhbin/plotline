@@ -1,5 +1,5 @@
-import {RATE,parseCSV,joinAudio,trace,wav} from './core'
-import {clips,title,ending} from './lesson'
+import {RATE,parseCSV,joinAudio,trace,wav} from './core.js'
+import {clips,title,ending} from './lesson.js'
 
 export function clock(s) {
   const pad=n=>String(n).padStart(2,'0')
@@ -27,7 +27,9 @@ export async function decode(buffer) {
 export const load=async key=>decode(await (await fetch(import.meta.env.BASE_URL+key+'.wav')).arrayBuffer())
 export async function example() {
   const cues=await Promise.all(clips.map(async c=>makeCue(c,await load(c.file))))
-  return {title,source:await load('lecture'),cues,sample:true}
+  return {title,source:await load('lecture'),cues,sample:true,
+    instructions:'Compare the lowest brightness with the starting value. How often does the dip repeat in the second graph?',
+    transcript:[...clips.map(c=>c.lecture),ending].join('\n\n')}
 }
 export async function narrate(text) {
   if (import.meta.env.PROD) throw Error('Choose pitch only for a custom graph.')
@@ -41,18 +43,4 @@ export function download(data,type,name) {
   link.download='plotline-'+name
   link.click()
   setTimeout(()=>URL.revokeObjectURL(link.href),60000)
-}
-const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-export async function portable(lesson,rendered) {
-  const reader=new FileReader()
-  const src=await new Promise((resolve,reject)=>{
-    reader.onload=()=>resolve(reader.result)
-    reader.onerror=reject
-    reader.readAsDataURL(new Blob([wav(rendered.pcm)],{type:'audio/wav'}))
-  })
-  const sections=rendered.plan.map(p=>{
-    const {xLabel,yLabel,points}=p.chart
-    return '<section><h2>'+safe(p.title)+'</h2><button data-at="'+p.start/RATE+'">Play from '+clock(p.start/RATE)+'</button> <button data-at="'+(p.end-p.tone.length)/RATE+'">Hear graph</button><p>'+safe(p.text)+'</p><details><summary>Read all '+points.length+' values</summary><table><thead><tr><th scope="col">'+safe(xLabel)+'</th><th scope="col">'+safe(yLabel)+'</th></tr></thead><tbody>'+points.map(({x,y})=>'<tr><td>'+x+'</td><td>'+y+'</td></tr>').join('')+'</tbody></table></details></section>'
-  }).join('')
-  return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+safe(lesson.title)+'</title><style>body{font:1.2rem/1.5 system-ui;color:#142338;margin:auto;max-width:42rem;padding:1rem;overflow-wrap:anywhere}audio{width:100%;position:sticky;top:0}button,summary{font:inherit;padding:.5rem;cursor:pointer;margin:.25rem auto}section{border-top:1px solid #abc;margin-top:1rem}table{width:100%;text-align:left}td,th{padding:.4rem;border-bottom:1px solid #abc}button:focus-visible,summary:focus-visible{outline:3px solid blue}</style><main><h1>'+safe(lesson.title)+'</h1><p>Plotline study sheet. Time follows the horizontal axis. Higher tones mean higher values within each graph. Each graph has its own scale.</p><audio controls src="'+src+'"></audio>'+sections+(lesson.sample?'<h2>Sample lecture narration</h2>'+[...clips.map(c=>c.lecture),ending].map(s=>'<p>'+safe(s)+'</p>').join(''):'')+'</main><script>const player=document.querySelector("audio");for(const b of document.querySelectorAll("button"))b.onclick=()=>{player.currentTime=Number(b.dataset.at);player.play()}</script></html>'
 }
