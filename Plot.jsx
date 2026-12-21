@@ -61,7 +61,7 @@ export default function Plot({cue,number,sample,progress,hear,preview,table,poin
       }}/>
     </div>
     <div className="plot-toolbar">
-      <button className="listen" onClick={hear}>{preview?<Square fill="currentColor"/>:<AudioLines/>}{preview?'Stop trace':'Hear graph'}</button>
+      <button className="listen" onClick={hear}>{preview?<Square fill="currentColor"/>:<AudioLines/>}{preview?'Stop trace':'Tones only'}</button>
       <span className="readout">{xLabel} {focus.x} <b>·</b> {yLabel} {focus.y}</span>
       <button className="bare" aria-label="View data table" title="View data table" onClick={table}><List/></button>
     </div>

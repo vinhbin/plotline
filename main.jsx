@@ -362,7 +362,7 @@ function Workspace({lesson,load,restore,status,issue,saving}) {
     </Modal>}
     {modal==='help'&&<Modal name="How Plotline works" close={close}>
       <p>Plotline puts graphs into lecture audio for blind and low-vision students. Try Play with Plotline and Lecture only in the sample, or choose Read a slide to explore a curve from a photo.</p>
-      <h3>Explore a graph</h3><p>Select a cue and choose Hear graph. Pitch follows the line from left to right, with a separate scale for each graph. Tab to the graph and use the arrow keys for exact points. The list button opens its data table.</p>
+      <h3>Explore a graph</h3><p>Select a cue and choose Tones only. Pitch follows the line from left to right, with a separate scale for each graph. Tab to the graph and use the arrow keys for exact points. The list button opens its data table.</p>
       <h3>Make a lesson</h3><p>Open a recording, seek to the graph, and add a cue. Upload two columns of numeric data, review the description, and save. Add up to 20 graphs.</p>
       <p>Plotline looks for digital silence starting within six seconds of a cue. If none fits, it adds time. When no digital silence is available, it looks for a quiet moment or pauses at your exact cue. Review forced pauses for split words. Check the Student preview and export a self-contained HTML lesson or WAV. Saved changes persist in this browser profile. Library lets you back up or restore projects.</p>
       <small>The starter graphs are synthetic. The optional Kepler preset uses NASA observations from STScI MAST. All sample voices are synthetic. {hosted?'In the static editor, add spoken narration by recording or choosing an audio clip.':'Local narration sends only description text to the server on this computer.'}</small>

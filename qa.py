@@ -41,7 +41,7 @@ with sync_playwright() as pw:
     button('Original').click()
     assert page.get_by_text('/ 00:39',exact=True).is_visible()
     button('Described').click()
-    button('Hear graph').click()
+    button('Tones only').click()
     page.wait_for_function("document.querySelector('.cursor').style.left !== '50%'")
     button('Stop trace').click()
     slider=page.get_by_role('slider',name='Explore graph points')
